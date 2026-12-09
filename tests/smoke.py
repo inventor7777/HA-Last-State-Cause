@@ -1,6 +1,7 @@
 """Run with Home Assistant 2026.12 installed. Uses a temporary config and database."""
 
 import asyncio
+import logging
 import socket
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -54,7 +55,7 @@ async def check(config_dir):
         port = listener.getsockname()[1]
     hass = HomeAssistant(config_dir)
     loader.async_setup(hass)
-    await bootstrap.async_from_config_dict(
+    configured = await bootstrap.async_from_config_dict(
         {
             "http": {"server_host": "127.0.0.1", "server_port": port},
             "logbook": {},
@@ -70,8 +71,10 @@ async def check(config_dir):
         hass,
     )
     await hass.async_start()
-    await get_instance(hass).async_block_till_done()
     try:
+        assert configured is hass, "Home Assistant bootstrap failed"
+        assert "logbook" in hass.config.components, "Logbook failed to initialize"
+        await get_instance(hass).async_block_till_done()
         flow = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": "user"}
         )
@@ -399,6 +402,7 @@ async def check(config_dir):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.WARNING)
     with TemporaryDirectory(prefix="last-state-cause-") as directory:
         asyncio.run(check(directory))
     print("Last State Cause smoke test passed")
