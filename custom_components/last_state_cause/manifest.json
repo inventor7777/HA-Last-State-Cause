@@ -1,6 +1,7 @@
 {
   "domain": "last_state_cause",
   "name": "Last State Cause",
+  "categories": ["helpers"],
   "codeowners": ["@inventor7777"],
   "config_flow": true,
   "dependencies": ["logbook", "recorder"],
