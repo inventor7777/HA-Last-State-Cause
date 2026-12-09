@@ -15,7 +15,7 @@ For a manual installation, place `custom_components/last_state_cause` from this 
 
 ## Usage and Example
 
-
+<p align="center"><img src="condition-example.png"></p>
 
 The condition uses the latest Activity state transition for each entity. Attribute updates, entity creation, and continuous sensors are excluded by Activity. It picks up live changes before Recorder commits them and reads retained history when it starts watching an entity. While an entity is watched, its latest change is held in memory. An empty target, missing transition, or unresolved cause returns false for both comparisons. Choose **No cause shown** to match a visible transition that carries no attribution.
 
