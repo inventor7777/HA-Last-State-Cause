@@ -1,0 +1,33 @@
+{
+  "title": "Last State Cause",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Last State Cause",
+        "description": "Add the Last state cause condition to the automation editor."
+      }
+    }
+  },
+  "conditions": {
+    "matches": {
+      "name": "Last state cause",
+      "description": "Checks what caused the most recent Activity state change of every targeted entity.",
+      "fields": {
+        "comparison": {"name": "Last changed by"},
+        "causes": {"name": "Causes"},
+        "to_states": {
+          "name": "Action",
+          "description": "Optional. Match only changes to the selected states, such as turning on or off."
+        },
+        "people": {
+          "name": "People",
+          "description": "Optional. Limits the Home Assistant user cause to accounts linked to these people."
+        },
+        "automations": {
+          "name": "Automations",
+          "description": "Optional. Limits the Automation cause to the selected automations."
+        }
+      }
+    }
+  }
+}

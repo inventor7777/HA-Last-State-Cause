@@ -1,0 +1,57 @@
+matches:
+  target:
+    entity: {}
+    primary_entities_only: false
+  fields:
+    comparison:
+      required: true
+      default: is
+      selector:
+        select:
+          mode: list
+          options:
+            - label: Was
+              value: is
+            - label: Was not
+              value: is_not
+    causes:
+      required: true
+      selector:
+        select:
+          mode: dropdown
+          multiple: true
+          options:
+            - label: Home Assistant user
+              value: user
+            - label: Automation
+              value: automation
+            - label: Script
+              value: script
+            - label: Integration
+              value: integration
+            - label: Other (Activity filter)
+              value: other
+            - label: Another entity's state change
+              value: state_change
+            - label: Action call
+              value: action
+            - label: No cause shown
+              value: unattributed
+    to_states:
+      context:
+        filter_target: target
+      selector:
+        state:
+          multiple: true
+    people:
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: person
+    automations:
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: automation

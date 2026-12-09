@@ -1,0 +1,13 @@
+{
+  "domain": "last_state_cause",
+  "name": "Last State Cause",
+  "codeowners": ["@inventor7777"],
+  "config_flow": true,
+  "dependencies": ["logbook", "recorder"],
+  "documentation": "https://github.com/inventor7777/HA-Last-State-Cause",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/inventor7777/HA-Last-State-Cause/issues",
+  "single_config_entry": true,
+  "version": "0.6.0"
+}
